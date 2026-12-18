@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6d5bd0">
+<title>Naše hry</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,#6d5bd0,#ff8fc6 55%,#ffd27a);background-attachment:fixed;color:#3a1f55;padding:20px 14px 40px;min-height:100vh}
+h1{text-align:center;color:#fff;font-size:clamp(34px,7vw,64px);margin:10px 0 4px;text-shadow:0 4px 0 #4b3aa0,0 8px 20px rgba(0,0,0,.25)}
+.sub{text-align:center;color:#fff;font-size:20px;margin-bottom:26px;text-shadow:0 2px 4px rgba(0,0,0,.25)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;max-width:1000px;margin:0 auto}
+a.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 0 rgba(60,30,110,.25),0 14px 30px rgba(0,0,0,.2);transition:transform .15s}
+a.card:hover,a.card:focus{transform:translateY(-4px) scale(1.02)}
+a.card:active{transform:translateY(3px)}
+.pic{height:180px;display:flex;align-items:center;justify-content:center;font-size:96px;position:relative;overflow:hidden}
+.pic span{filter:drop-shadow(0 6px 6px rgba(0,0,0,.2));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+.uni{background:linear-gradient(#8fd3ff,#d6f1ff 70%,#62cf4f 70%)}
+.king{background:linear-gradient(#7fc7ff,#e2f4ff 60%,#3fb6d8 60%,#156d8e)}
+.txt{padding:16px 20px 20px}
+.txt h2{margin:0 0 6px;font-size:28px}
+.txt p{margin:0 0 10px;font-size:17px;line-height:1.4}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tags b{background:#f1e9ff;color:#5a3a99;border-radius:10px;padding:3px 10px;font-size:14px}
+.prog{font-size:15px;color:#6a5a80;min-height:20px;margin-bottom:10px}
+.play{display:block;text-align:center;font-weight:700;font-size:22px;color:#fff;border-radius:16px;padding:12px;background:linear-gradient(#ff8acb,#e94fa3);box-shadow:0 5px 0 #b8327c}
+.king2 .play{background:linear-gradient(#ffa64d,#f07b1a);box-shadow:0 5px 0 #b3540a}
+.soon{opacity:.75}
+.soon .pic{background:linear-gradient(#ddd,#bbb);font-size:72px}
+.soon .play{background:#bbb;box-shadow:0 5px 0 #999}
+footer{text-align:center;color:#fff;margin-top:30px;font-size:14px;opacity:.85}
+</style>
+</head>
+<body>
+<h1>🎮 Naše hry</h1>
+<div class="sub">Vyber si hru a hraj! Postup se ukládá v tomhle zařízení.</div>
+<div class="grid">
+  <a class="card" href="jednorozci/index.html">
+    <div class="pic uni"><span>🦄</span></div>
+    <div class="txt">
+      <h2>Jednorožčí dobrodružství</h2>
+      <p>Jezdi na jednorožci, sbírej diamanty, začaruj zlobivce kouzly a zachraň Jednorožčí královnu.</p>
+      <div class="tags"><b>od 6 let</b><b>plošinovka</b><b>20 úrovní</b></div>
+      <div class="prog" id="pUni"></div>
+      <span class="play">Hrát ▶</span>
+    </div>
+  </a>
+  <a class="card king2" href="lednacek/index.html">
+    <div class="pic king"><span>🐦</span></div>
+    <div class="txt">
+      <h2>Ledňáček letí</h2>
+      <p>Leť nad řekou i pod hladinou, lov ryby, uhýbej překážkám, poraz strážce řeky a najdi ztracená mláďata.</p>
+      <div class="tags"><b>od 10 let</b><b>letecká arkáda</b><b>20 úrovní</b></div>
+      <div class="prog" id="pKing"></div>
+      <span class="play">Hrát ▶</span>
+    </div>
+  </a>
+  <div class="card soon" style="display:flex;flex-direction:column;background:#fff;border-radius:28px;overflow:hidden">
+    <div class="pic"><span>❓</span></div>
+    <div class="txt"><h2>Další hra</h2><p>Už brzy…</p><span class="play">Připravujeme</span></div>
+  </div>
+</div>
+<footer>Funguje na počítači (klávesnice) i na tabletu (dotyk). Nejlépe na šířku.</footer>
+<script>
+function prog(key,el,fmt){try{const s=JSON.parse(localStorage.getItem(key));if(!s||!s.profiles)return;const ps=s.profiles.filter(Boolean);if(!ps.length)return;
+ document.getElementById(el).textContent=ps.map(fmt).join(' · ');}catch(e){}}
+prog('jednorozci_hra_v1','pUni',p=>`${p.name}: ${p.won?'👑 dohráno':'úroveň '+(p.unlocked+1)+'/20'}`);
+prog('lednacek_hra_v1','pKing',p=>`${p.name}: ${p.won?'🏆 dohráno':'úroveň '+(p.unlocked+1)+'/20'}`);
+</script>
+</body>
+</html>
