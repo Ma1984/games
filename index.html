@@ -3,72 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#6d5bd0">
+<meta name="theme-color" content="#14102e">
 <title>Naše hry</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-body{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;background:linear-gradient(160deg,#6d5bd0,#ff8fc6 55%,#ffd27a);background-attachment:fixed;color:#3a1f55;padding:20px 14px 40px;min-height:100vh}
-h1{text-align:center;color:#fff;font-size:clamp(34px,7vw,64px);margin:10px 0 4px;text-shadow:0 4px 0 #4b3aa0,0 8px 20px rgba(0,0,0,.25)}
-.sub{text-align:center;color:#fff;font-size:20px;margin-bottom:26px;text-shadow:0 2px 4px rgba(0,0,0,.25)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;max-width:1000px;margin:0 auto}
-a.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 0 rgba(60,30,110,.25),0 14px 30px rgba(0,0,0,.2);transition:transform .15s}
-a.card:hover,a.card:focus{transform:translateY(-4px) scale(1.02)}
-a.card:active{transform:translateY(3px)}
-.pic{height:180px;display:flex;align-items:center;justify-content:center;font-size:96px;position:relative;overflow:hidden}
-.pic span{filter:drop-shadow(0 6px 6px rgba(0,0,0,.2));animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
-.uni{background:linear-gradient(#8fd3ff,#d6f1ff 70%,#62cf4f 70%)}
-.king{background:linear-gradient(#7fc7ff,#e2f4ff 60%,#3fb6d8 60%,#156d8e)}
-.txt{padding:16px 20px 20px}
-.txt h2{margin:0 0 6px;font-size:28px}
-.txt p{margin:0 0 10px;font-size:17px;line-height:1.4}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tags b{background:#f1e9ff;color:#5a3a99;border-radius:10px;padding:3px 10px;font-size:14px}
-.prog{font-size:15px;color:#6a5a80;min-height:20px;margin-bottom:10px}
-.play{display:block;text-align:center;font-weight:700;font-size:22px;color:#fff;border-radius:16px;padding:12px;background:linear-gradient(#ff8acb,#e94fa3);box-shadow:0 5px 0 #b8327c}
-.king2 .play{background:linear-gradient(#ffa64d,#f07b1a);box-shadow:0 5px 0 #b3540a}
-.soon{opacity:.75}
-.soon .pic{background:linear-gradient(#ddd,#bbb);font-size:72px}
-.soon .play{background:#bbb;box-shadow:0 5px 0 #999}
-footer{text-align:center;color:#fff;margin-top:30px;font-size:14px;opacity:.85}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#eef0ff;background:#14102e;min-height:100vh;padding:clamp(18px,4vw,48px) 16px 40px;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(1200px 700px at 10% -10%,#4b2fa8 0%,transparent 60%),radial-gradient(900px 600px at 110% 20%,#b8327c 0%,transparent 55%),radial-gradient(900px 700px at 50% 120%,#0d6d9a 0%,transparent 60%),linear-gradient(#17123a,#0e0b24)}
+.bg i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1}}
+header{text-align:center;max-width:1080px;margin:0 auto 34px}
+.logo{display:inline-flex;align-items:center;gap:14px}
+.logo svg{width:clamp(44px,7vw,64px);height:auto;filter:drop-shadow(0 6px 18px rgba(255,120,200,.45))}
+h1{margin:0;font-size:clamp(36px,7vw,66px);font-weight:900;letter-spacing:-.01em;background:linear-gradient(90deg,#fff,#ffd6f0 45%,#a8e6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b9b6e0;font-size:clamp(15px,2.2vw,19px);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;max-width:1080px;margin:0 auto}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+a.card:hover,a.card:focus-visible{transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px var(--acc),0 0 40px -6px var(--acc);border-color:transparent;outline:none}
+a.card:active{transform:translateY(-1px) scale(.99)}
+.pic{position:relative;aspect-ratio:16/9;overflow:hidden;background:#222}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+a.card:hover .pic img{transform:scale(1.06)}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(14,11,36,.85))}
+.age{position:absolute;top:12px;left:12px;z-index:2;font-size:13px;font-weight:800;letter-spacing:.06em;padding:5px 11px;border-radius:999px;background:rgba(14,11,36,.6);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.ttl{position:absolute;left:18px;right:18px;bottom:12px;z-index:2}
+.ttl h2{margin:0;font-size:clamp(24px,3vw,30px);font-weight:900;line-height:1.1;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.txt{padding:14px 18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.txt p{margin:0;font-size:16px;line-height:1.5;color:#cfcdef}
+.tags{display:flex;gap:7px;flex-wrap:wrap}
+.tags b{font-weight:700;font-size:13px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.08);color:#e4e2ff;border:1px solid rgba(255,255,255,.1)}
+.prog{display:flex;gap:6px;flex-wrap:wrap;min-height:4px}
+.prog span{font-size:13px;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.25);color:#fff;border:1px solid rgba(255,255,255,.12)}
+.prog span em{font-style:normal;color:var(--acc2)}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:5px}
+.bar div{height:100%;background:var(--acc)}
+.play{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;font-size:19px;letter-spacing:.04em;color:#fff;border-radius:14px;padding:14px;background:var(--btn);box-shadow:0 10px 24px -8px var(--acc)}
+.play svg{width:18px;height:18px}
+.uni{--acc:#ff6fc0;--acc2:#ffb3e0;--btn:linear-gradient(135deg,#ff7ac8,#c64dff)}
+.king{--acc:#ffa14a;--acc2:#ffd0a0;--btn:linear-gradient(135deg,#ffae4a,#ef5f1a)}
+.soon{opacity:.8}
+.soon .pic{background:radial-gradient(circle at 30% 40%,#4b3aa0,transparent 60%),radial-gradient(circle at 75% 70%,#0d6d9a,transparent 55%),#1a1540;display:flex;align-items:center;justify-content:center}
+.soon .pic::after{display:none}
+.soon .q{font-size:80px;font-weight:900;color:rgba(255,255,255,.18)}
+.soon .play{background:rgba(255,255,255,.08);box-shadow:none;color:#a9a6d0}
+footer{text-align:center;color:#8f8cb8;margin-top:34px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<h1>🎮 Naše hry</h1>
-<div class="sub">Vyber si hru a hraj! Postup se ukládá v tomhle zařízení.</div>
+<div class="bg" id="bg"></div>
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8ad0"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs><rect x="4" y="14" width="56" height="36" rx="18" fill="url(#lg)"/><rect x="14" y="29" width="14" height="5" rx="2.5" fill="#fff"/><rect x="18.5" y="24.5" width="5" height="14" rx="2.5" fill="#fff"/><circle cx="44" cy="27" r="4" fill="#fff"/><circle cx="51" cy="35" r="4" fill="#fff" opacity=".8"/></svg>
+    <h1>Naše hry</h1>
+  </div>
+  <div class="sub">Vyber si hru a hraj. Postup se ukládá v tomhle zařízení.</div>
+</header>
 <div class="grid">
-  <a class="card" href="jednorozci/index.html">
-    <div class="pic uni"><span>🦄</span></div>
+  <a class="card uni" href="jednorozci/index.html">
+    <div class="pic"><img src="jednorozci/cover.jpg" alt="Jednorožec v kouzelném lese" loading="lazy"><span class="age">OD 8 LET</span><div class="ttl"><h2>Jednorožčí dobrodružství</h2></div></div>
     <div class="txt">
-      <h2>Jednorožčí dobrodružství</h2>
-      <p>Jezdi na jednorožci, sbírej diamanty, začaruj zlobivce kouzly a zachraň Jednorožčí královnu.</p>
-      <div class="tags"><b>od 6 let</b><b>plošinovka</b><b>20 úrovní</b></div>
+      <p>Jezdi na jednorožci, sbírej diamanty a zlaté podkovy, odemykej duhové brány, začaruj zlobivce a zachraň Jednorožčí královnu.</p>
+      <div class="tags"><b>plošinovka</b><b>20 úrovní</b><b>5 světů</b><b>bossové</b></div>
       <div class="prog" id="pUni"></div>
-      <span class="play">Hrát ▶</span>
+      <span class="play">Hrát <svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span>
     </div>
   </a>
-  <a class="card king2" href="lednacek/index.html">
-    <div class="pic king"><span>🐦</span></div>
+  <a class="card king" href="lednacek/index.html">
+    <div class="pic"><img src="lednacek/cover.jpg" alt="Ledňáček nad mořem při západu slunce" loading="lazy"><span class="age">OD 10 LET</span><div class="ttl"><h2>Ledňáček letí</h2></div></div>
     <div class="txt">
-      <h2>Ledňáček letí</h2>
       <p>Leť nad řekou i pod hladinou, lov ryby, uhýbej překážkám, poraz strážce řeky a najdi ztracená mláďata.</p>
-      <div class="tags"><b>od 10 let</b><b>letecká arkáda</b><b>20 úrovní</b></div>
+      <div class="tags"><b>letecká arkáda</b><b>20 úrovní</b><b>vylepšení</b><b>bossové</b></div>
       <div class="prog" id="pKing"></div>
-      <span class="play">Hrát ▶</span>
+      <span class="play">Hrát <svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span>
     </div>
   </a>
-  <div class="card soon" style="display:flex;flex-direction:column;background:#fff;border-radius:28px;overflow:hidden">
-    <div class="pic"><span>❓</span></div>
-    <div class="txt"><h2>Další hra</h2><p>Už brzy…</p><span class="play">Připravujeme</span></div>
+  <div class="card soon">
+    <div class="pic"><span class="q">?</span></div>
+    <div class="txt"><p><b style="color:#fff;font-size:20px">Další hra</b><br>Připravujeme…</p><span class="play">Brzy</span></div>
   </div>
 </div>
-<footer>Funguje na počítači (klávesnice) i na tabletu (dotyk). Nejlépe na šířku.</footer>
+<footer>Ovládání klávesnicí na počítači i dotykem na tabletu · nejlépe na šířku</footer>
 <script>
+(function(){const bg=document.getElementById('bg');for(let i=0;i<70;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';if(Math.random()<.3){s.style.width=s.style.height='3px';}bg.appendChild(s);}})();
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function prog(key,el,fmt){try{const s=JSON.parse(localStorage.getItem(key));if(!s||!s.profiles)return;const ps=s.profiles.filter(Boolean);if(!ps.length)return;
- document.getElementById(el).textContent=ps.map(fmt).join(' · ');}catch(e){}}
-prog('jednorozci_hra_v1','pUni',p=>`${p.name}: ${p.won?'👑 dohráno':'úroveň '+(p.unlocked+1)+'/20'}`);
-prog('lednacek_hra_v1','pKing',p=>`${p.name}: ${p.won?'🏆 dohráno':'úroveň '+(p.unlocked+1)+'/20'}`);
+ document.getElementById(el).innerHTML=ps.map(p=>{const d=Math.min(20,p.won?20:p.unlocked);return `<span>${esc(p.name)} · <em>${fmt(p)}</em><div class="bar"><div style="width:${d/20*100}%"></div></div></span>`;}).join('');}catch(e){}}
+const stars=p=>(p.stars||[]).reduce((a,m)=>a+((m&1)?1:0)+((m&2)?1:0)+((m&4)?1:0),0);
+prog('jednorozci_hra_v1','pUni',p=>p.won?'dohráno ★'+stars(p):'úroveň '+(p.unlocked+1)+'/20');
+prog('lednacek_hra_v1','pKing',p=>p.won?'dohráno ★'+stars(p):'úroveň '+(p.unlocked+1)+'/20');
 </script>
 </body>
 </html>

@@ -4,8 +4,8 @@ Sbírka jednoduchých her do prohlížeče pro děti. Každá hra je jeden soubo
 
 | Hra | Pro koho | Složka |
 |---|---|---|
-| 🦄 **Jednorožčí dobrodružství**: plošinovka, sbírání diamantů, kouzla, záchrana královny | od 6 let | [`jednorozci/`](jednorozci/) |
-| 🐦 **Ledňáček letí**: letecká arkáda nad řekou i pod vodou, ryby, bossové, mláďata | od 10 let | [`lednacek/`](lednacek/) |
+| 🦄 **Jednorožčí dobrodružství**: plošinovka, diamanty a zlaté podkovy, kouzla, klíčky a brány, záchrana královny | od 8 let | [`jednorozci/`](jednorozci/) |
+| 🐦 **Ledňáček letí**: letecká arkáda nad řekou i pod vodou, ryby, obchod s vylepšeními, bossové, mláďata | od 10 let | [`lednacek/`](lednacek/) |
 
 ## Jak hrát
 
@@ -24,5 +24,5 @@ Postup se ukládá do prohlížeče (localStorage) v daném zařízení, zvláš
 ## Přidání další hry
 
 1. Vytvoř složku, např. `nova-hra/`, a do ní `index.html`.
-2. Na úvodní stránce [`index.html`](index.html) přidej další kartu `<a class="card" href="nova-hra/">…</a>`.
+2. Na úvodní stránce [`index.html`](index.html) přidej další kartu `<a class="card" href="nova-hra/index.html">…</a>` a náhled `nova-hra/cover.jpg` (16:9).
 3. Ulož postup pod vlastním klíčem v localStorage, aby se hry nepřepisovaly.
