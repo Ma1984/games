@@ -2,10 +2,10 @@
 
 Sbírka jednoduchých her do prohlížeče pro děti. Každá hra je jeden soubor HTML bez knihoven a bez internetu.
 
-| Hra | Pro koho | Složka |
-|---|---|---|
-| 🦄 **Jednorožčí dobrodružství**: plošinovka, diamanty a zlaté podkovy, kouzla, klíčky a brány, záchrana královny | od 8 let | [`jednorozci/`](jednorozci/) |
-| 🐦 **Ledňáček letí**: letecká arkáda nad řekou i pod vodou, ryby, obchod s vylepšeními, bossové, mláďata | od 10 let | [`lednacek/`](lednacek/) |
+| Hra | Složka |
+|---|---|
+| 🦄 **Jednorožčí dobrodružství**: plošinovka, diamanty a zlaté podkovy, kouzla, klíčky a brány, záchrana královny | [`jednorozci/`](jednorozci/) |
+| 🐦 **Ledňáček letí**: letecká arkáda nad řekou i pod vodou, ryby, obchod s vylepšeními, bossové, mláďata | [`lednacek/`](lednacek/) |
 
 ## Jak hrát
 
