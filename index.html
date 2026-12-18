@@ -40,6 +40,7 @@ a.card:hover .pic img{transform:scale(1.06)}
 .play svg{width:18px;height:18px}
 .uni{--acc:#ff6fc0;--acc2:#ffb3e0;--btn:linear-gradient(135deg,#ff7ac8,#c64dff)}
 .king{--acc:#ffa14a;--acc2:#ffd0a0;--btn:linear-gradient(135deg,#ffae4a,#ef5f1a)}
+.knight{--acc:#5ad07a;--acc2:#b8f0c8;--btn:linear-gradient(135deg,#4fc46a,#1f8a6a)}
 .soon{opacity:.8}
 .soon .pic{background:radial-gradient(circle at 30% 40%,#4b3aa0,transparent 60%),radial-gradient(circle at 75% 70%,#0d6d9a,transparent 55%),#1a1540;display:flex;align-items:center;justify-content:center}
 .soon .pic::after{display:none}
@@ -77,10 +78,15 @@ footer{text-align:center;color:#8f8cb8;margin-top:34px;font-size:14px}
       <span class="play">Hrát <svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span>
     </div>
   </a>
-  <div class="card soon">
-    <div class="pic"><span class="q">?</span></div>
-    <div class="txt"><p><b style="color:#fff;font-size:20px">Další hra</b><br>Připravujeme…</p><span class="play">Brzy</span></div>
-  </div>
+  <a class="card knight" href="rytir/index.html">
+    <div class="pic"><img src="rytir/cover.jpg" alt="Rytířka s mečem a zelený drak" loading="lazy"><div class="ttl"><h2>Rytíř a draci</h2></div></div>
+    <div class="txt">
+      <p>Bojuj mečem, kopím, sekerou i lukem, kryj se štítem, vyčisti arény a rozbij začarované koruny pěti drakům. Pozor na srdíčka a životy!</p>
+      <div class="tags"><b>bojová plošinovka</b><b>20 úrovní</b><b>zbraně a kovárna</b><b>draci</b></div>
+      <div class="prog" id="pKnight"></div>
+      <span class="play">Hrát <svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></span>
+    </div>
+  </a>
 </div>
 <footer>Ovládání klávesnicí na počítači i dotykem na tabletu · nejlépe na šířku</footer>
 <script>
@@ -90,6 +96,7 @@ function prog(key,el,fmt){try{const s=JSON.parse(localStorage.getItem(key));if(!
  document.getElementById(el).innerHTML=ps.map(p=>{const d=Math.min(20,p.won?20:p.unlocked);return `<span>${esc(p.name)} · <em>${fmt(p)}</em><div class="bar"><div style="width:${d/20*100}%"></div></div></span>`;}).join('');}catch(e){}}
 const stars=p=>(p.stars||[]).reduce((a,m)=>a+((m&1)?1:0)+((m&2)?1:0)+((m&4)?1:0),0);
 prog('jednorozci_hra_v1','pUni',p=>p.won?'dohráno ★'+stars(p):'úroveň '+(p.unlocked+1)+'/20');
+prog('rytir_hra_v1','pKnight',p=>p.won?'dohráno ★'+stars(p):'úroveň '+(p.unlocked+1)+'/20');
 prog('lednacek_hra_v1','pKing',p=>p.won?'dohráno ★'+stars(p):'úroveň '+(p.unlocked+1)+'/20');
 </script>
 </body>

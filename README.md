@@ -6,6 +6,7 @@ Sbírka jednoduchých her do prohlížeče pro děti. Každá hra je jeden soubo
 |---|---|
 | 🦄 **Jednorožčí dobrodružství**: plošinovka, diamanty a zlaté podkovy, kouzla, klíčky a brány, záchrana královny | [`jednorozci/`](jednorozci/) |
 | 🐦 **Ledňáček letí**: letecká arkáda nad řekou i pod vodou, ryby, obchod s vylepšeními, bossové, mláďata | [`lednacek/`](lednacek/) |
+| ⚔️ **Rytíř a draci**: bojová plošinovka, meč, kopí, sekera a luk, štít, arény, kovárna s vylepšeními, životy a kontrolní body, pět draků | [`rytir/`](rytir/) |
 
 ## Jak hrát
 
@@ -16,10 +17,10 @@ Postup se ukládá do prohlížeče (localStorage) v daném zařízení, zvláš
 
 ## Ovládání
 
-| | Jednorožci | Ledňáček |
-|---|---|---|
-| Klávesnice | ⬅ ➡ jízda, ⬆ skok (2× dvojskok), mezerník kouzlo, P pauza | šipky / WASD let, mezerník výpad, P pauza |
-| Tablet | tlačítka ◀ ▶ ⬆ ✨ | levá strana: táhni prstem, ⚡ výpad |
+| | Jednorožci | Ledňáček | Rytíř |
+|---|---|---|---|
+| Klávesnice | ⬅ ➡ jízda, ⬆ skok (2× dvojskok), mezerník kouzlo, P pauza | šipky / WASD let, mezerník výpad, P pauza | ⬅ ➡ chůze, ⬆ skok, mezerník útok, ⬇ štít, X zvláštní útok, Q zbraň, P pauza |
+| Tablet | tlačítka ◀ ▶ ⬆ ✨ | levá strana: táhni prstem, ⚡ výpad | tlačítka ◀ ▶ ⬆ ⚔ 🛡 ✦, ťuknutí na zbraň ji přepne |
 
 ## Přidání další hry
 
